@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimCraft</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header id="titlebar">
+  <span class="logo">SimCraft</span>
+  <span id="docname">sem peça</span>
+  <span class="spacer"></span>
+  <span class="units">Unidades: mm · N · MPa</span>
+</header>
+
+<nav id="ribbon-tabs">
+  <button class="rtab active" data-tab="sim">Simulação</button>
+  <button class="rtab" data-tab="arquivo">Arquivo</button>
+</nav>
+<div id="ribbon"></div>
+
+<main id="main">
+  <aside id="left">
+    <div id="tree"></div>
+    <div id="pm" hidden></div>
+  </aside>
+  <section id="view">
+    <div id="canvas-host"></div>
+    <div id="view-toolbar"></div>
+    <div id="plot-info" hidden></div>
+    <div id="legend" hidden></div>
+    <div id="probe-labels"></div>
+    <div id="drop-hint">
+      <div class="drop-card">
+        <div class="big">Abra uma peça do SolidCraft</div>
+        <div>Arraste aqui um arquivo <b>.sc</b>, <b>.step</b>, <b>.3mf</b> ou <b>.stl</b></div>
+        <button class="primary" id="open-btn">Abrir peça…</button>
+        <button id="demo-btn">Usar peça de exemplo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="bottom">
+  <div id="study-tabs"></div>
+  <div id="status">Pronto.</div>
+</footer>
+
+<div id="modal" hidden></div>
+<div id="menu" hidden></div>
+<input type="file" id="file" accept=".sc,.step,.stp,.iges,.igs,.3mf,.stl" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
